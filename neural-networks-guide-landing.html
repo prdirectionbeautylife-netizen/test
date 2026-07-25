@@ -204,6 +204,51 @@ table{border-collapse:collapse;width:100%}
 .ov-num{font-family:var(--font-mono);color:var(--accent-2);font-size:0.82rem;font-weight:500}
 .ov-card h3{font-size:1.05rem;font-weight:600}
 .ov-card p{color:var(--ink-soft);font-size:0.88rem;line-height:1.5}
+.ov-card .icon{color:var(--accent-2)}
+.icon{width:22px;height:22px;flex-shrink:0}
+.rub{display:block;font-size:0.76rem;color:var(--ink-faint);font-weight:400;margin-top:3px;letter-spacing:0}
+
+/* ---------- SOCIAL ---------- */
+.social-row{display:flex;flex-wrap:wrap;gap:10px}
+.social-link{
+  font-family:var(--font-mono);font-size:0.82rem;padding:9px 16px;border-radius:100px;
+  border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);transition:background .15s,color .15s,border-color .15s;
+}
+.social-link:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.final-cta .social-row{justify-content:center}
+.final-cta .social-link{border-color:rgba(241,233,234,0.28);color:var(--paper)}
+.final-cta .social-link:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.footer .social-row{gap:6px}
+.footer .social-link{padding:6px 12px;font-size:0.76rem;border-color:var(--line)}
+
+/* ---------- AUTHOR ---------- */
+.author{padding:64px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.author-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:48px;align-items:start}
+@media (max-width:760px){.author-grid{grid-template-columns:1fr;gap:28px}}
+.author-name{font-size:clamp(1.5rem,1.6vw + 1rem,2rem);margin-bottom:6px}
+.author-role{font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:22px;display:block}
+.author-bio p{color:var(--ink-soft);font-size:0.98rem;line-height:1.65;margin-bottom:14px}
+.author-bio p:last-child{margin-bottom:0}
+.author-clients{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.client-chip{font-family:var(--font-mono);font-size:0.76rem;padding:6px 12px;border-radius:100px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft)}
+.author-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden;margin-bottom:24px}
+.author-stat{background:var(--surface);padding:18px 20px}
+.author-stat b{display:block;font-family:var(--font-mono);font-size:1.4rem;font-weight:500;color:var(--ink)}
+.author-stat span{font-size:0.78rem;color:var(--ink-faint)}
+
+/* ---------- RANGE CHART ---------- */
+.rangechart{margin-top:8px}
+.rc-head{margin-bottom:24px}
+.rc-title{font-size:1.05rem;font-weight:700;margin-bottom:4px;font-family:var(--font-body)}
+.rc-sub{font-size:0.86rem;color:var(--ink-faint)}
+.rc-row{margin-bottom:22px}
+.rc-row-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.rc-label{display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.rc-label .icon{width:18px;height:18px;color:var(--accent-2)}
+.rc-range{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-faint);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.rc-track{position:relative;height:20px;background:var(--surface-2);border-radius:100px}
+.rc-bar{position:absolute;top:0;height:100%;background:var(--accent);border-radius:100px}
+.rc-caption{margin-top:18px;font-size:0.78rem;color:var(--ink-faint)}
 
 /* ---------- QUICKPICK TABLE ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface)}
@@ -316,6 +361,33 @@ table.data strong{font-weight:600}
   .tool-card{padding:20px}
   .hero{padding:32px 0 40px}
 }
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact}
+  .nav,.to-top,.hero-grain,.eyebrow .dot{display:none !important}
+  html{scroll-behavior:auto}
+  body{background:var(--paper)}
+  .hero{padding-top:6px;border-bottom:none}
+  .hero-actions .btn--ghost{display:none}
+  .section{padding:22px 0}
+  .tool-grid{grid-template-columns:1fr !important}
+  .tool-card,.prompt-card,.callout,.ov-card{break-inside:avoid}
+  table.data tr{break-inside:avoid}
+  .rc-row{break-inside:avoid}
+  table.data{min-width:0;table-layout:fixed}
+  table.data td,table.data th{overflow-wrap:anywhere}
+  .tool-card table.data th:nth-child(1),.tool-card table.data td:nth-child(1){width:16%}
+  .tool-card table.data th:nth-child(2),.tool-card table.data td:nth-child(2){width:29%}
+  .tool-card table.data th:nth-child(3),.tool-card table.data td:nth-child(3){width:55%}
+  .tool-card table.data td.num{white-space:normal}
+  #compare table.data th:nth-child(1),#compare table.data td:nth-child(1){width:10%}
+  #compare table.data th:nth-child(2),#compare table.data td:nth-child(2){width:16%}
+  #compare table.data th:nth-child(3),#compare table.data td:nth-child(3){width:15%}
+  #compare table.data th:nth-child(4),#compare table.data td:nth-child(4){width:15%}
+  #compare table.data th:nth-child(5),#compare table.data td:nth-child(5){width:44%}
+  #image,#video,#music,#voice,#code,#compare,#prompts,#budget,.author,.final-cta{break-before:page}
+  .final-cta{background:var(--ink) !important}
+}
 </style>
 
 <nav class="nav">
@@ -330,6 +402,7 @@ table.data strong{font-weight:600}
       <a href="#code">Код</a>
       <a href="#compare">Сравнение</a>
       <a href="#budget">Бюджет</a>
+      <a href="#author">Автор</a>
     </div>
     <div class="nav-cta">
       <a class="btn btn--primary btn--sm" data-tg-link href="#" target="_blank" rel="noopener">Telegram</a>
@@ -365,31 +438,37 @@ table.data strong{font-weight:600}
     </div>
     <div class="ov-grid">
       <a class="ov-card" href="#text">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span class="ov-num">01</span>
         <h3>Текстовые ассистенты</h3>
         <p>ChatGPT, Claude, Gemini, Grok, Perplexity, DeepSeek — переписка, аналитика, ресёрч.</p>
       </a>
       <a class="ov-card" href="#image">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="9" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M4 15l4.5-4.5L12 14l2.5-2.5L18.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="ov-num">02</span>
         <h3>Изображения</h3>
         <p>Midjourney и бюджетные аналоги — от концепт-арта до карточек товара.</p>
       </a>
       <a class="ov-card" href="#video">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 8.3v5.4l4.8-2.7-4.8-2.7z" fill="currentColor"/></svg>
         <span class="ov-num">03</span>
         <h3>Видео</h3>
         <p>Runway и аналоги — генерация роликов из текста и фото, монтаж.</p>
       </a>
       <a class="ov-card" href="#music">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="7" cy="16" r="2.3" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="14" r="2.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.3 16V5.5L17.3 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="ov-num">04</span>
         <h3>Музыка</h3>
         <p>Suno — песни с вокалом из текстового промпта, коммерческая лицензия.</p>
       </a>
       <a class="ov-card" href="#voice">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M6.5 7v8M10 4v14M13.5 7v8M17 9.5v3M3 11h0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span class="ov-num">05</span>
         <h3>Голос</h3>
         <p>ElevenLabs — озвучка, клонирование голоса, дубляж на другие языки.</p>
       </a>
       <a class="ov-card" href="#code">
+        <svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="ov-num">06</span>
         <h3>Код</h3>
         <p>GitHub Copilot, Cursor — ИИ-агенты для разработки прямо в редакторе.</p>
@@ -442,10 +521,10 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>Базовый доступ к GPT-5, лимиты</td></tr>
-<tr><td><strong>Go</strong></td><td class="num">8$/мес</td><td>Больше сообщений, есть реклама</td></tr>
-<tr><td><strong>Plus</strong></td><td class="num">20$/мес</td><td>Полный набор моделей, Deep Research 10/мес, Sora, Codex, Agent Mode</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">200$/мес</td><td>GPT-5.4 Pro, 250 запусков Deep Research/мес, 2× контекст</td></tr>
-<tr><td><strong>Business</strong></td><td class="num">20–25$/чел/мес</td><td>Командные настройки, SOC 2, SSO</td></tr>
+<tr><td><strong>Go</strong></td><td class="num">8$/мес<span class="rub">≈620₽/мес</span></td><td>Больше сообщений, есть реклама</td></tr>
+<tr><td><strong>Plus</strong></td><td class="num">20$/мес<span class="rub">≈1560₽/мес</span></td><td>Полный набор моделей, Deep Research 10/мес, Sora, Codex, Agent Mode</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">200$/мес<span class="rub">≈15600₽/мес</span></td><td>GPT-5.4 Pro, 250 запусков Deep Research/мес, 2× контекст</td></tr>
+<tr><td><strong>Business</strong></td><td class="num">20–25$/чел/мес<span class="rub">≈1560–1950₽/чел/мес</span></td><td>Командные настройки, SOC 2, SSO</td></tr>
 <tr><td><strong>Enterprise</strong></td><td class="num">по запросу</td><td>Резидентность данных, поддержка 24/7</td></tr>
           </tbody>
         </table>
@@ -475,11 +554,11 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>Ограниченное число сообщений в день</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">20$/мес</td><td>Повышенные лимиты, доступ к Claude Code</td></tr>
-<tr><td><strong>Max 5x</strong></td><td class="num">100$/мес</td><td>В 5 раз больше лимитов, чем Pro</td></tr>
-<tr><td><strong>Max 20x</strong></td><td class="num">200$/мес</td><td>В 20 раз больше лимитов, приоритет к новым моделям</td></tr>
-<tr><td><strong>Team</strong></td><td class="num">25–30$/место</td><td>Командное пространство, админ-настройки</td></tr>
-<tr><td><strong>Team Premium</strong></td><td class="num">~150$/место</td><td>+ среда разработки Claude Code</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">20$/мес<span class="rub">≈1560₽/мес</span></td><td>Повышенные лимиты, доступ к Claude Code</td></tr>
+<tr><td><strong>Max 5x</strong></td><td class="num">100$/мес<span class="rub">≈7800₽/мес</span></td><td>В 5 раз больше лимитов, чем Pro</td></tr>
+<tr><td><strong>Max 20x</strong></td><td class="num">200$/мес<span class="rub">≈15600₽/мес</span></td><td>В 20 раз больше лимитов, приоритет к новым моделям</td></tr>
+<tr><td><strong>Team</strong></td><td class="num">25–30$/место<span class="rub">≈1950–2340₽/место</span></td><td>Командное пространство, админ-настройки</td></tr>
+<tr><td><strong>Team Premium</strong></td><td class="num">~150$/место<span class="rub">≈≈11700₽/место</span></td><td>+ среда разработки Claude Code</td></tr>
 <tr><td><strong>Enterprise</strong></td><td class="num">по запросу</td><td>Расширенная безопасность, SSO</td></tr>
           </tbody>
         </table>
@@ -509,10 +588,10 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>Базовый Gemini в приложении и поиске</td></tr>
-<tr><td><strong>AI Plus</strong></td><td class="num">4.99$/мес</td><td>400 ГБ хранилища + базовые ИИ-функции</td></tr>
-<tr><td><strong>AI Pro</strong></td><td class="num">19.99$/мес</td><td>Gemini 3.1 Pro, контекст 1 млн токенов, Gmail/Docs/Sheets</td></tr>
-<tr><td><strong>AI Ultra 5x</strong></td><td class="num">99.99$/мес</td><td>20 ТБ хранилища, ~5× лимитов Pro</td></tr>
-<tr><td><strong>AI Ultra 20x</strong></td><td class="num">199.99$/мес</td><td>До 20× лимитов Pro, максимальный приоритет</td></tr>
+<tr><td><strong>AI Plus</strong></td><td class="num">4.99$/мес<span class="rub">≈390₽/мес</span></td><td>400 ГБ хранилища + базовые ИИ-функции</td></tr>
+<tr><td><strong>AI Pro</strong></td><td class="num">19.99$/мес<span class="rub">≈1560₽/мес</span></td><td>Gemini 3.1 Pro, контекст 1 млн токенов, Gmail/Docs/Sheets</td></tr>
+<tr><td><strong>AI Ultra 5x</strong></td><td class="num">99.99$/мес<span class="rub">≈7800₽/мес</span></td><td>20 ТБ хранилища, ~5× лимитов Pro</td></tr>
+<tr><td><strong>AI Ultra 20x</strong></td><td class="num">199.99$/мес<span class="rub">≈15600₽/мес</span></td><td>До 20× лимитов Pro, максимальный приоритет</td></tr>
           </tbody>
         </table>
       </div>
@@ -539,11 +618,11 @@ table.data strong{font-weight:600}
         <table class="data">
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
-          <tr><td><strong>X Premium</strong></td><td class="num">8$/мес</td><td>Базовый доступ к Grok в приложении X</td></tr>
-<tr><td><strong>SuperGrok Lite</strong></td><td class="num">10$/мес</td><td>Расширенные лимиты</td></tr>
-<tr><td><strong>SuperGrok</strong></td><td class="num">30$/мес (300$/год)</td><td>Новейшие модели, DeepSearch, режим Big Brain</td></tr>
-<tr><td><strong>X Premium+</strong></td><td class="num">40$/мес</td><td>SuperGrok + полный функционал X</td></tr>
-<tr><td><strong>SuperGrok Heavy</strong></td><td class="num">300$/мес</td><td>Полный доступ к Grok 4.5, максимальные лимиты</td></tr>
+          <tr><td><strong>X Premium</strong></td><td class="num">8$/мес<span class="rub">≈620₽/мес</span></td><td>Базовый доступ к Grok в приложении X</td></tr>
+<tr><td><strong>SuperGrok Lite</strong></td><td class="num">10$/мес<span class="rub">≈780₽/мес</span></td><td>Расширенные лимиты</td></tr>
+<tr><td><strong>SuperGrok</strong></td><td class="num">30$/мес (300$/год)<span class="rub">≈2340₽/мес (23400₽/год)</span></td><td>Новейшие модели, DeepSearch, режим Big Brain</td></tr>
+<tr><td><strong>X Premium+</strong></td><td class="num">40$/мес<span class="rub">≈3120₽/мес</span></td><td>SuperGrok + полный функционал X</td></tr>
+<tr><td><strong>SuperGrok Heavy</strong></td><td class="num">300$/мес<span class="rub">≈23400₽/мес</span></td><td>Полный доступ к Grok 4.5, максимальные лимиты</td></tr>
           </tbody>
         </table>
       </div>
@@ -570,11 +649,11 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>Ограниченное число поисковых запросов</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">20$/мес (200$/год)</td><td>Безлимитный поиск, выбор модели (GPT/Claude/Gemini)</td></tr>
-<tr><td><strong>Max</strong></td><td class="num">200$/мес (2000$/год)</td><td>Максимальные лимиты, Background Assistants</td></tr>
-<tr><td><strong>Education Pro</strong></td><td class="num">10$/мес</td><td>Для студентов с подтверждённым статусом</td></tr>
-<tr><td><strong>Enterprise Pro</strong></td><td class="num">40$/место</td><td>Командный поиск с контролем доступа</td></tr>
-<tr><td><strong>Enterprise Max</strong></td><td class="num">325$/место</td><td>Максимальный уровень для бизнеса</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">20$/мес (200$/год)<span class="rub">≈1560₽/мес (15600₽/год)</span></td><td>Безлимитный поиск, выбор модели (GPT/Claude/Gemini)</td></tr>
+<tr><td><strong>Max</strong></td><td class="num">200$/мес (2000$/год)<span class="rub">≈15600₽/мес (156000₽/год)</span></td><td>Максимальные лимиты, Background Assistants</td></tr>
+<tr><td><strong>Education Pro</strong></td><td class="num">10$/мес<span class="rub">≈780₽/мес</span></td><td>Для студентов с подтверждённым статусом</td></tr>
+<tr><td><strong>Enterprise Pro</strong></td><td class="num">40$/место<span class="rub">≈3120₽/место</span></td><td>Командный поиск с контролем доступа</td></tr>
+<tr><td><strong>Enterprise Max</strong></td><td class="num">325$/место<span class="rub">≈25350₽/место</span></td><td>Максимальный уровень для бизнеса</td></tr>
           </tbody>
         </table>
       </div>
@@ -602,8 +681,8 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Веб-чат</strong></td><td class="num">0$</td><td>chat.deepseek.com, без ограничений «на глаз»</td></tr>
-<tr><td><strong>API V4 Flash</strong></td><td class="num">~0,14$ / 0,28$ за млн ток.</td><td>Контекст 1 млн токенов «из коробки»</td></tr>
-<tr><td><strong>API V4 Pro</strong></td><td class="num">~0,44$ / 0,87$ за млн ток.</td><td>Более мощная модель</td></tr>
+<tr><td><strong>API V4 Flash</strong></td><td class="num">~0,14$ / 0,28$ за млн ток.<span class="rub">≈≈11 / 22₽ за млн ток.</span></td><td>Контекст 1 млн токенов «из коробки»</td></tr>
+<tr><td><strong>API V4 Pro</strong></td><td class="num">~0,44$ / 0,87$ за млн ток.<span class="rub">≈≈34 / 68₽ за млн ток.</span></td><td>Более мощная модель</td></tr>
 <tr><td><strong>Для разработчиков</strong></td><td class="num">5 млн токенов</td><td>Бесплатно на новый аккаунт</td></tr>
           </tbody>
         </table>
@@ -655,10 +734,10 @@ table.data strong{font-weight:600}
         <table class="data">
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
-          <tr><td><strong>Basic</strong></td><td class="num">10$/мес (96$/год)</td><td>~3,3 GPU-часа</td></tr>
-<tr><td><strong>Standard</strong></td><td class="num">30$/мес (288$/год)</td><td>~15 ч + безлимит в Relax-режиме</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">60$/мес (576$/год)</td><td>~30 ч + Stealth-режим (приватные генерации)</td></tr>
-<tr><td><strong>Mega</strong></td><td class="num">120$/мес (1152$/год)</td><td>~60 GPU-часов</td></tr>
+          <tr><td><strong>Basic</strong></td><td class="num">10$/мес (96$/год)<span class="rub">≈780₽/мес (7490₽/год)</span></td><td>~3,3 GPU-часа</td></tr>
+<tr><td><strong>Standard</strong></td><td class="num">30$/мес (288$/год)<span class="rub">≈2340₽/мес (22460₽/год)</span></td><td>~15 ч + безлимит в Relax-режиме</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">60$/мес (576$/год)<span class="rub">≈4680₽/мес (44930₽/год)</span></td><td>~30 ч + Stealth-режим (приватные генерации)</td></tr>
+<tr><td><strong>Mega</strong></td><td class="num">120$/мес (1152$/год)<span class="rub">≈9360₽/мес (89860₽/год)</span></td><td>~60 GPU-часов</td></tr>
           </tbody>
         </table>
       </div>
@@ -698,9 +777,9 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>125 кредитов разово, для теста</td></tr>
-<tr><td><strong>Standard</strong></td><td class="num">12$/мес</td><td>625 кредитов/мес, до 5 участников</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">28$/мес</td><td>2250 кредитов, экспорт 4K и ProRes, до 10 участников</td></tr>
-<tr><td><strong>Unlimited / Max</strong></td><td class="num">76$/мес</td><td>Безлимитные генерации в спокойном режиме</td></tr>
+<tr><td><strong>Standard</strong></td><td class="num">12$/мес<span class="rub">≈940₽/мес</span></td><td>625 кредитов/мес, до 5 участников</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">28$/мес<span class="rub">≈2180₽/мес</span></td><td>2250 кредитов, экспорт 4K и ProRes, до 10 участников</td></tr>
+<tr><td><strong>Unlimited / Max</strong></td><td class="num">76$/мес<span class="rub">≈5930₽/мес</span></td><td>Безлимитные генерации в спокойном режиме</td></tr>
           </tbody>
         </table>
       </div>
@@ -740,8 +819,8 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>~50 кредитов/день (≈10 треков), только некоммерческое использование</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">10$/мес (8$/год)</td><td>2500 кредитов (~500 песен), модель v5.5, коммерческие права</td></tr>
-<tr><td><strong>Premier</strong></td><td class="num">30$/мес (24$/год)</td><td>10 000 кредитов (~2000 песен), Suno Studio</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">10$/мес · 8$/мес при годовой оплате<span class="rub">≈780₽/мес · 620₽/мес за год</span></td><td>2500 кредитов (~500 песен), модель v5.5, коммерческие права</td></tr>
+<tr><td><strong>Premier</strong></td><td class="num">30$/мес · 24$/мес при годовой оплате<span class="rub">≈2340₽/мес · 1870₽/мес за год</span></td><td>10 000 кредитов (~2000 песен), Suno Studio</td></tr>
           </tbody>
         </table>
       </div>
@@ -778,11 +857,11 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>~10 000 кредитов (~10 минут озвучки)</td></tr>
-<tr><td><strong>Starter</strong></td><td class="num">5–6$/мес</td><td>Базовое расширение лимитов</td></tr>
-<tr><td><strong>Creator</strong></td><td class="num">22$/мес</td><td>121 000 кредитов, профессиональное клонирование голоса</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">99$/мес</td><td>~500 000 символов, командные функции</td></tr>
-<tr><td><strong>Scale</strong></td><td class="num">299–330$/мес</td><td>2 млн кредитов, коллаборация в команде</td></tr>
-<tr><td><strong>Business</strong></td><td class="num">990–1320$/мес</td><td>6 млн кредитов, высокие объёмы</td></tr>
+<tr><td><strong>Starter</strong></td><td class="num">5–6$/мес<span class="rub">≈390–470₽/мес</span></td><td>Базовое расширение лимитов</td></tr>
+<tr><td><strong>Creator</strong></td><td class="num">22$/мес<span class="rub">≈1720₽/мес</span></td><td>121 000 кредитов, профессиональное клонирование голоса</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">99$/мес<span class="rub">≈7720₽/мес</span></td><td>~500 000 символов, командные функции</td></tr>
+<tr><td><strong>Scale</strong></td><td class="num">299–330$/мес<span class="rub">≈23320–25740₽/мес</span></td><td>2 млн кредитов, коллаборация в команде</td></tr>
+<tr><td><strong>Business</strong></td><td class="num">990–1320$/мес<span class="rub">≈77220–102960₽/мес</span></td><td>6 млн кредитов, высокие объёмы</td></tr>
 <tr><td><strong>Enterprise</strong></td><td class="num">по запросу</td><td>SSO, HIPAA/BAA, выделенная поддержка</td></tr>
           </tbody>
         </table>
@@ -822,11 +901,11 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Free</strong></td><td class="num">0$</td><td>Базовые автодополнения кода</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">10$/мес</td><td>15$ в кредитах на чат/агента/ревью</td></tr>
-<tr><td><strong>Pro+</strong></td><td class="num">39$/мес</td><td>70$ в кредитах, доступ к топовым моделям</td></tr>
-<tr><td><strong>Max</strong></td><td class="num">100$/мес</td><td>200$ в кредитах</td></tr>
-<tr><td><strong>Business</strong></td><td class="num">19$/место</td><td>Командное управление</td></tr>
-<tr><td><strong>Enterprise</strong></td><td class="num">39$/место</td><td>Максимум для организаций</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">10$/мес<span class="rub">≈780₽/мес</span></td><td>15$ в кредитах на чат/агента/ревью</td></tr>
+<tr><td><strong>Pro+</strong></td><td class="num">39$/мес<span class="rub">≈3040₽/мес</span></td><td>70$ в кредитах, доступ к топовым моделям</td></tr>
+<tr><td><strong>Max</strong></td><td class="num">100$/мес<span class="rub">≈7800₽/мес</span></td><td>200$ в кредитах</td></tr>
+<tr><td><strong>Business</strong></td><td class="num">19$/место<span class="rub">≈1480₽/место</span></td><td>Командное управление</td></tr>
+<tr><td><strong>Enterprise</strong></td><td class="num">39$/место<span class="rub">≈3040₽/место</span></td><td>Максимум для организаций</td></tr>
           </tbody>
         </table>
       </div>
@@ -853,10 +932,10 @@ table.data strong{font-weight:600}
           <thead><tr><th>Тариф</th><th>Цена</th><th>Что входит</th></tr></thead>
           <tbody>
           <tr><td><strong>Hobby</strong></td><td class="num">0$</td><td>Ограниченные бесплатные генерации</td></tr>
-<tr><td><strong>Pro</strong></td><td class="num">20$/мес</td><td>Кредитный пул на сумму тарифа, безлимитный Auto-режим</td></tr>
-<tr><td><strong>Pro+</strong></td><td class="num">60$/мес</td><td>Больше кредитов на топовые модели</td></tr>
-<tr><td><strong>Ultra</strong></td><td class="num">200$/мес</td><td>Максимальные лимиты</td></tr>
-<tr><td><strong>Teams</strong></td><td class="num">40$/место</td><td>SSO, централизованный биллинг</td></tr>
+<tr><td><strong>Pro</strong></td><td class="num">20$/мес<span class="rub">≈1560₽/мес</span></td><td>Кредитный пул на сумму тарифа, безлимитный Auto-режим</td></tr>
+<tr><td><strong>Pro+</strong></td><td class="num">60$/мес<span class="rub">≈4680₽/мес</span></td><td>Больше кредитов на топовые модели</td></tr>
+<tr><td><strong>Ultra</strong></td><td class="num">200$/мес<span class="rub">≈15600₽/мес</span></td><td>Максимальные лимиты</td></tr>
+<tr><td><strong>Teams</strong></td><td class="num">40$/место<span class="rub">≈3120₽/место</span></td><td>SSO, централизованный биллинг</td></tr>
           </tbody>
         </table>
       </div>
@@ -885,20 +964,71 @@ table.data strong{font-weight:600}
       <table class="data">
         <thead><tr><th>Категория</th><th>Инструмент</th><th>Вход от</th><th>Топовый тариф</th><th>Для чего</th></tr></thead>
         <tbody>
-          <tr><td>Текст</td><td><strong>ChatGPT</strong></td><td class="num">Free/20$</td><td class="num">200$</td><td>Экосистема + медиа в одном</td></tr>
-          <tr><td>Текст</td><td><strong>Claude</strong></td><td class="num">Free/20$</td><td class="num">200$</td><td>Код, документы, точность</td></tr>
-          <tr><td>Текст</td><td><strong>Gemini</strong></td><td class="num">Free/20$</td><td class="num">199,99$</td><td>Google, контекст 1M</td></tr>
-          <tr><td>Текст</td><td><strong>Grok</strong></td><td class="num">8$</td><td class="num">300$</td><td>Реальное время из X</td></tr>
-          <tr><td>Текст</td><td><strong>Perplexity</strong></td><td class="num">Free/20$</td><td class="num">200$</td><td>Поиск с источниками</td></tr>
+          <tr><td>Текст</td><td><strong>ChatGPT</strong></td><td class="num">Free/20$<span class="rub">≈1560₽</span></td><td class="num">200$<span class="rub">≈15600₽</span></td><td>Экосистема + медиа в одном</td></tr>
+          <tr><td>Текст</td><td><strong>Claude</strong></td><td class="num">Free/20$<span class="rub">≈1560₽</span></td><td class="num">200$<span class="rub">≈15600₽</span></td><td>Код, документы, точность</td></tr>
+          <tr><td>Текст</td><td><strong>Gemini</strong></td><td class="num">Free/20$<span class="rub">≈1560₽</span></td><td class="num">199,99$<span class="rub">≈15600₽</span></td><td>Google, контекст 1M</td></tr>
+          <tr><td>Текст</td><td><strong>Grok</strong></td><td class="num">8$<span class="rub">≈620₽</span></td><td class="num">300$<span class="rub">≈23400₽</span></td><td>Реальное время из X</td></tr>
+          <tr><td>Текст</td><td><strong>Perplexity</strong></td><td class="num">Free/20$<span class="rub">≈1560₽</span></td><td class="num">200$<span class="rub">≈15600₽</span></td><td>Поиск с источниками</td></tr>
           <tr><td>Текст</td><td><strong>DeepSeek</strong></td><td class="num">Free</td><td class="num">центы/млн ток.</td><td>Цена/качество, масштаб</td></tr>
-          <tr><td>Фото</td><td><strong>Midjourney</strong></td><td class="num">10$</td><td class="num">120$</td><td>Художественное качество</td></tr>
-          <tr><td>Видео</td><td><strong>Runway</strong></td><td class="num">Free/12$</td><td class="num">76$</td><td>Генерация + монтаж</td></tr>
-          <tr><td>Музыка</td><td><strong>Suno</strong></td><td class="num">Free</td><td class="num">30$</td><td>Песни с вокалом</td></tr>
-          <tr><td>Голос</td><td><strong>ElevenLabs</strong></td><td class="num">Free</td><td class="num">990$+</td><td>Реализм, клонирование</td></tr>
-          <tr><td>Код</td><td><strong>GitHub Copilot</strong></td><td class="num">Free</td><td class="num">100$</td><td>Интеграция с GitHub</td></tr>
-          <tr><td>Код</td><td><strong>Cursor</strong></td><td class="num">Free</td><td class="num">200$</td><td>Автономный агент в редакторе</td></tr>
+          <tr><td>Фото</td><td><strong>Midjourney</strong></td><td class="num">10$<span class="rub">≈780₽</span></td><td class="num">120$<span class="rub">≈9360₽</span></td><td>Художественное качество</td></tr>
+          <tr><td>Видео</td><td><strong>Runway</strong></td><td class="num">Free/12$<span class="rub">≈940₽</span></td><td class="num">76$<span class="rub">≈5930₽</span></td><td>Генерация + монтаж</td></tr>
+          <tr><td>Музыка</td><td><strong>Suno</strong></td><td class="num">Free</td><td class="num">30$<span class="rub">≈2340₽</span></td><td>Песни с вокалом</td></tr>
+          <tr><td>Голос</td><td><strong>ElevenLabs</strong></td><td class="num">Free</td><td class="num">990$+<span class="rub">≈77200₽+</span></td><td>Реализм, клонирование</td></tr>
+          <tr><td>Код</td><td><strong>GitHub Copilot</strong></td><td class="num">Free</td><td class="num">100$<span class="rub">≈7800₽</span></td><td>Интеграция с GitHub</td></tr>
+          <tr><td>Код</td><td><strong>Cursor</strong></td><td class="num">Free</td><td class="num">200$<span class="rub">≈15600₽</span></td><td>Автономный агент в редакторе</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="rangechart">
+      <div class="rc-head">
+        <p class="rc-title">Разброс цен по категориям</p>
+        <p class="rc-sub">От бесплатного до топового индивидуального тарифа, $/мес</p>
+      </div>
+
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 6h14M4 11h14M4 16h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Текст</span>
+          <span class="rc-range">Free – $30 · ≈2340₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:0%;width:13%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="9" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M4 15l4.5-4.5L12 14l2.5-2.5L18.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Фото</span>
+          <span class="rc-range">$10 – $120 · ≈9360₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:4%;width:47%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 8.3v5.4l4.8-2.7-4.8-2.7z" fill="currentColor"/></svg>Видео</span>
+          <span class="rc-range">Free – $76 · ≈5930₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:0%;width:32%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="7" cy="16" r="2.3" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="14" r="2.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.3 16V5.5L17.3 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Музыка</span>
+          <span class="rc-range">Free – $30 · ≈2340₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:0%;width:13%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M6.5 7v8M10 4v14M13.5 7v8M17 9.5v3M3 11h0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Голос</span>
+          <span class="rc-range">Free – $99 · ≈7720₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:0%;width:42%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-row-top">
+          <span class="rc-label"><svg class="icon" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Код</span>
+          <span class="rc-range">Free – $200 · ≈15600₽</span>
+        </div>
+        <div class="rc-track"><div class="rc-bar" style="left:0%;width:85%"></div></div>
+      </div>
+      <p class="rc-caption">Индивидуальные тарифы, без командных/корпоративных планов. ₽ — приблизительно, курс ЦБ на 25.07.2026.</p>
     </div>
   </div>
 </section>
@@ -951,6 +1081,7 @@ table.data strong{font-weight:600}
         <li>Для оплаты нужна иностранная карта или посредник (виртуальные карты, реселлеры подписок) — закладывайте наценку 10–30%.</li>
         <li>DeepSeek, Qwen, Kling — работают без VPN и часто без иностранной карты.</li>
         <li>Уточняйте политику возврата у посредников перед годовой подпиской — сервис может заблокировать регион задним числом.</li>
+        <li>Рубли в этом гайде — ориентир по курсу ЦБ ≈78₽/$ на 25.07.2026. Итоговый чек у посредника обычно на 10–30% выше.</li>
       </ul>
     </div>
   </div>
@@ -967,13 +1098,49 @@ table.data strong{font-weight:600}
       <table class="data">
         <thead><tr><th>Бюджет/мес</th><th>Набор инструментов</th></tr></thead>
         <tbody>
-          <tr><td class="num">0$</td><td>ChatGPT/Claude Free + DeepSeek веб-чат + Suno Free + Runway Free</td></tr>
-          <tr><td class="num">20–30$</td><td>Один LLM (Claude Pro / ChatGPT Plus) + Midjourney Basic</td></tr>
-          <tr><td class="num">50–100$</td><td>LLM Pro + Midjourney Standard + Runway Standard/Pro + Suno Pro</td></tr>
-          <tr><td class="num">150–300$</td><td>Всё выше + ElevenLabs Creator/Pro + Cursor Pro / Copilot Pro+</td></tr>
-          <tr><td class="num">300$+</td><td>Max/Ultra-тарифы LLM + Runway Pro + ElevenLabs Scale + командные тарифы</td></tr>
+          <tr><td class="num">0$<span class="rub">0₽</span></td><td>ChatGPT/Claude Free + DeepSeek веб-чат + Suno Free + Runway Free</td></tr>
+          <tr><td class="num">20–30$<span class="rub">≈1560–2340₽</span></td><td>Один LLM (Claude Pro / ChatGPT Plus) + Midjourney Basic</td></tr>
+          <tr><td class="num">50–100$<span class="rub">≈3900–7800₽</span></td><td>LLM Pro + Midjourney Standard + Runway Standard/Pro + Suno Pro</td></tr>
+          <tr><td class="num">150–300$<span class="rub">≈11700–23400₽</span></td><td>Всё выше + ElevenLabs Creator/Pro + Cursor Pro / Copilot Pro+</td></tr>
+          <tr><td class="num">300$+<span class="rub">≈23400₽+</span></td><td>Max/Ultra-тарифы LLM + Runway Pro + ElevenLabs Scale + командные тарифы</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<section class="author" id="author">
+  <div class="wrap-wide">
+    <div class="author-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Автор гайда</span>
+        <h2 class="author-name" style="margin-top:16px">Владислава Коновалова</h2>
+        <span class="author-role">Креативный директор и продюсер</span>
+        <div class="author-clients">
+          <span class="client-chip">Radisson Collection</span>
+          <span class="client-chip">Gold Apple</span>
+          <span class="client-chip">Babor</span>
+          <span class="client-chip">L'Oréal</span>
+        </div>
+        <div class="social-row">
+          <a class="social-link" data-tg-link href="#" target="_blank" rel="noopener">Telegram</a>
+          <a class="social-link" href="https://www.instagram.com/konovalova_production" target="_blank" rel="noopener">Instagram</a>
+          <a class="social-link" href="https://www.tiktok.com/@konovalova_production" target="_blank" rel="noopener">TikTok</a>
+          <a class="social-link" href="https://www.youtube.com/@konovalova_production" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+      <div>
+        <div class="author-stats">
+          <div class="author-stat"><b>20+</b><span>человек — SMM- и продакшн-команды под её руководством</span></div>
+          <div class="author-stat"><b>5 млн</b><span>охват в 1-й месяц — контент-заводы с креаторами</span></div>
+          <div class="author-stat"><b>+80 000</b><span>подписчиков за 3 мес → 50 млн охвата (AI-аватар №1)</span></div>
+          <div class="author-stat"><b>+30 000</b><span>подписчиков за 3 мес → 10 млн охвата (AI-аватар №2)</span></div>
+        </div>
+        <div class="author-bio">
+          <p>Работает с премиальными международными брендами — от SMM-продвижения до полного продакшна. Руководила SMM- и продакшн-командами от 20 человек, строила контент-заводы с креаторами с охватами в 5 миллионов уже в первый месяц запуска.</p>
+          <p>Сейчас развивает контент-заводы нового поколения — на AI-аватарах. Этот гайд — часть той же системы: как нейросети реально работают на охваты и результат, а не остаются игрушкой.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -985,12 +1152,23 @@ table.data strong{font-weight:600}
     <h2>Это только начало. Дальше — в Telegram</h2>
     <p>Разборы нейросетей, подборки инструментов и гайды по максимальной пользе от ИИ — каждую неделю, без воды.</p>
     <a class="btn btn--primary" data-tg-link href="#" target="_blank" rel="noopener">Подписаться на канал</a>
+    <div class="social-row">
+      <a class="social-link" href="https://www.instagram.com/konovalova_production" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-link" href="https://www.tiktok.com/@konovalova_production" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-link" href="https://www.youtube.com/@konovalova_production" target="_blank" rel="noopener">YouTube</a>
+    </div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="wrap-wide">
     <span class="brand">@konovalova_production</span>
+    <div class="social-row">
+      <a class="social-link" data-tg-link href="#" target="_blank" rel="noopener">TG</a>
+      <a class="social-link" href="https://www.instagram.com/konovalova_production" target="_blank" rel="noopener">Inst</a>
+      <a class="social-link" href="https://www.tiktok.com/@konovalova_production" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-link" href="https://www.youtube.com/@konovalova_production" target="_blank" rel="noopener">YouTube</a>
+    </div>
     <p>Данные по ценам актуальны на июль 2026 — тарифы сервисов меняются, сверяйтесь с официальными сайтами.</p>
   </div>
 </footer>
@@ -998,8 +1176,7 @@ table.data strong{font-weight:600}
 <a href="#top" class="to-top" id="toTop" aria-label="Наверх">↑</a>
 
 <script>
-// === НАСТРОЙКА: вставь свою ссылку на Telegram-канал сюда ===
-var TELEGRAM_URL = "https://t.me/your_channel";
+var TELEGRAM_URL = "https://t.me/konovalova_production";
 document.querySelectorAll('[data-tg-link]').forEach(function(el){ el.href = TELEGRAM_URL; });
 
 // active nav link on scroll
